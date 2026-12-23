@@ -36,6 +36,10 @@ It provides a centralized dashboard to manage job applications, monitor intervie
 - Maintain multiple preparation notes for companies.
 - Organize useful information in one place.
 
+## Application Preview
+
+![PlaceMate Dashboard](assets/screenshots/dashboard.png)
+
 ### Additional Feature
 - Undo Delete functionality to restore recently deleted records.
 
