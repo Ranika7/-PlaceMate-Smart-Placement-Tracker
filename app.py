@@ -162,9 +162,9 @@ def option_index(options, value):
 
 
 def show_message_and_rerun(message):
-    """Show a success message and refresh the page."""
+    """Save a success message, then refresh the page."""
 
-    st.success(message)
+    st.session_state["flash_message"] = message
     st.rerun()
 
 
@@ -175,6 +175,11 @@ def application_labels(applications):
         app[0]: f"{app[1]} - {app[2]} (ID: {app[0]})"
         for app in applications
     }
+
+
+# Show the message saved before the last refresh
+if "flash_message" in st.session_state:
+    st.toast(st.session_state.pop("flash_message"), icon="✅")
 
 
 # =====================================================
@@ -235,7 +240,7 @@ if st.session_state.get("show_undo", False):
         st.session_state["show_undo"] = False
 
         if restored_item:
-            st.success("Item restored successfully!")
+            st.session_state["flash_message"] = "Item restored successfully!"
         else:
             st.error("Unable to restore the deleted item.")
 
@@ -1825,8 +1830,7 @@ elif menu == "Preparation Tracker":
                     notes
                 )
 
-                st.success("Topic added successfully!")
-                st.rerun()
+                show_message_and_rerun("Topic added successfully!")
 
             else:
 
@@ -2027,9 +2031,7 @@ elif menu == "Preparation Tracker":
                         new_notes
                     )
 
-                    st.success("Topic updated successfully!")
-
-                    st.rerun()
+                    show_message_and_rerun("Topic updated successfully!")
 
                 else:
 
@@ -2250,7 +2252,7 @@ elif menu == "Notes & Preparation":
                         note["resource"]
                     )
 
-                st.success(
+                st.session_state["flash_message"] = (
                     f"Successfully saved {len(valid_notes)} notes "
                     f"under {company_name}!"
                 )
@@ -2518,9 +2520,7 @@ elif menu == "Notes & Preparation":
                         edit_resource.strip()
                     )
 
-                    st.success("Notes updated successfully!")
-
-                    st.rerun()
+                    show_message_and_rerun("Notes updated successfully!")
 
                 else:
 
