@@ -36,12 +36,12 @@ It provides a centralized dashboard to manage job applications, monitor intervie
 - Maintain multiple preparation notes for companies.
 - Organize useful information in one place.
 
+### 8. Undo Delete
+- Restore recently deleted records.
+
 ## Application Preview
 
 ![PlaceMate Dashboard](assets/screenshots/dashboard.png)
-
-### Additional Feature
-- Undo Delete functionality to restore recently deleted records.
 
 ## Tech Stack
 
@@ -61,9 +61,8 @@ PlaceMate/
 ├── app.py
 ├── database/
 │   └── db.py
-│
-├── modules/
-├── utils/
+├── assets/
+│   └── screenshots/
 │
 ├── requirements.txt
 ├── README.md
@@ -75,7 +74,7 @@ PlaceMate/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Ranika7/-PlaceMate-Smart-Placement-Tracker.git PlaceMate
 cd PlaceMate
 ```
 
@@ -91,6 +90,12 @@ python -m venv venv
 
 ```bash
 venv\Scripts\activate
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
 ```
 
 ### 4. Install dependencies
@@ -115,7 +120,7 @@ The database is initialized by the application. Database files containing person
 
 ## Future Improvements
 
-- Placement analytics and insights.
+- Email reminders for upcoming deadlines.
 - Enhanced dashboard customization.
 - Cloud database integration.
 - User authentication.
