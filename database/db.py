@@ -431,18 +431,27 @@ def complete_reminder(reminder_id):
 # ==========================================
 
 def delete_reminder(reminder_id):
+    with closing(get_connection()) as conn:
+        with conn:  # backup and delete succeed or fail together
+            reminder = conn.execute(
+                "SELECT * FROM reminders WHERE id=?",
+                (reminder_id,)
+            ).fetchone()
 
-    conn = get_connection()
-    cursor = conn.cursor()
+            if not reminder:
+                return
 
-    cursor.execute(
-        "DELETE FROM reminders WHERE id = ?",
-        (reminder_id,)
-    )
+            conn.execute(
+                """
+                INSERT INTO deleted_items (item_type, item_data, deleted_at)
+                VALUES (?, ?, ?)
+                """,
+                ("reminder", json.dumps(reminder), datetime.now().isoformat())
+            )
 
-    conn.commit()
-    conn.close()
-    
+            conn.execute("DELETE FROM reminders WHERE id=?", (reminder_id,))
+
+
 # ==========================================
 # PREPARATION TRACKER
 # ==========================================
@@ -626,7 +635,7 @@ def undo_last_delete():
                 for reminder in data["reminders"]:
                     cursor.execute("""
                         INSERT INTO reminders
-                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                        VALUES (?, ?, ?, ?, ?, ?)
                     """, reminder)
 
             elif item_type == "interview":
@@ -638,7 +647,7 @@ def undo_last_delete():
             elif item_type == "reminder":
                 cursor.execute("""
                     INSERT INTO reminders
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?)
                 """, data)
 
             elif item_type == "preparation_topic":
