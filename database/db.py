@@ -2,6 +2,7 @@ import sqlite3
 import json
 from datetime import datetime
 from contextlib import closing
+from contextvars import ContextVar
 from pathlib import Path
 
 # ==========================================
@@ -15,8 +16,12 @@ DB_PATH = Path(__file__).resolve().parent / "placements.db"
 # DATABASE CONNECTION
 # ==========================================
 
+# Set in demo mode so each visitor uses a separate database file
+active_db = ContextVar("active_db", default=None)
+
+
 def get_connection():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(active_db.get() or DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 

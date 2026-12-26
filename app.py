@@ -1,10 +1,16 @@
+import os
+import tempfile
+import uuid
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
 from datetime import date, datetime, timedelta
 
+from database.demo import seed_demo_data
 from database.db import (
+    active_db,
     create_table,
 
     # Applications
@@ -51,7 +57,26 @@ st.set_page_config(
 )
 
 # Initialize database
+# Demo mode: every visitor gets a private database with sample data
+try:
+    DEMO_MODE = st.secrets.get("DEMO_MODE") == "1"
+except FileNotFoundError:  # no secrets file on your laptop
+    DEMO_MODE = os.getenv("DEMO_MODE") == "1"
+
+if DEMO_MODE:
+    new_visitor = "demo_db" not in st.session_state
+    if new_visitor:
+        st.session_state.demo_db = os.path.join(
+            tempfile.gettempdir(), f"placemate_{uuid.uuid4().hex}.db"
+        )
+    active_db.set(st.session_state.demo_db)
+
 create_table()
+
+if DEMO_MODE:
+    if new_visitor:
+        seed_demo_data()
+    st.info("Demo mode: sample data, private to your visit. It resets when you reload.")
 
 
 # =====================================================
